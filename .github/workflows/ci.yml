@@ -10,6 +10,7 @@ on:
 
 jobs:
     test:
+        needs: lint
         runs-on: ubuntu-latest
         steps:
             - name: Fetching the code
@@ -26,4 +27,19 @@ jobs:
             - name: run test
               run: npm test
 
-    
+    lint:
+        runs-on: ubuntu-latest
+        steps:
+            - name: fetching the code
+              uses: actions/checkout@v4
+
+            - name: set up node
+              uses: actions/setup-node@v4
+              with:
+                node-version: 20
+            
+            - name: install dependencies
+              run: npm ci
+
+            - name: run lint
+              run: npm run lint
