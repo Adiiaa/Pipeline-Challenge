@@ -1,0 +1,13 @@
+name: Node project Yaml
+
+on: push
+
+jobs:
+    greet:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Say hello
+              run: echo "Hello from ${{github.actor}} on a ${{runner.os}} runner"
+            - name: show the commit
+              run: echo "Commit ${{github.sha }} on branch ${{github.ref_name }}"
