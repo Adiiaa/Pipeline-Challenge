@@ -4,7 +4,7 @@ function add(a, b) {
   return a + b;
 }
 
-function createApp() {
+function createApp( {
   return http.createServer((req, res) => {
     res.setHeader('Content-Type', 'application/json');
     if (req.url === '/health') {
