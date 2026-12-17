@@ -8,6 +8,8 @@ on:
         branches:
             - main
 
+    workflow_dispatch:
+
 jobs:
     test:
         needs: lint
@@ -30,7 +32,20 @@ jobs:
               run: npm ci
 
             - name: run test
-              run: npm test
+              shell: bash
+              run: npm test | tee test-results.txt
+
+            - name: upload test report
+              if: always()
+              uses: actions/upload-artifact@v4
+              with:
+                name: test-results-node-${{ matrix.node-version }}
+                path: test-results.txt
+
+            - name: write job summary
+              if: always()
+              run: echo "Tests finished on Node ${{matrix.node-version}} (commit ${GITHUB_SHA::7})" >> "$GITHUB_STEP_SUMMARY"
+
 
     lint:
         runs-on: ubuntu-latest
